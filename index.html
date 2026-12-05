@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ЕГЭ, задание 9: тренажёр</title>
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5d6b82;--line:#d3dbe8;--acc:#2b59c3;--accink:#fff;--ok:#1f8a4c;--okbg:#e2f5ea;--bad:#c23b3b;--badbg:#fbe6e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2232;--ink:#e8edf7;--mute:#96a3bb;--line:#2e3a52;--acc:#6e97f5;--accink:#0d1424;--ok:#52d08a;--okbg:#14301f;--bad:#f07b7b;--badbg:#3a1a1a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;line-height:1.15;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-size:16px;padding:10px;border-radius:9px;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--accink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:10px;padding:14px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.tile b{display:block;font-size:18px}
+.tile span{color:var(--mute);font-size:13px}
+.tile.wide{grid-column:1/-1;border-left-color:var(--ok)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mute);font-size:15px;margin-bottom:14px}
+.link{background:none;border:0;color:var(--acc);font:inherit;cursor:pointer;padding:6px 0}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 16px;text-align:center}
+.word{font-size:32px;line-height:1.25;word-break:break-word}
+.gap{color:var(--acc);font-weight:bold}
+.hint{color:var(--mute);font-size:15px;margin-top:4px}
+input.l{width:84px;font:inherit;font-size:30px;text-align:center;border:2px solid var(--line);border-radius:10px;padding:8px;margin:18px 0 6px;background:var(--bg);color:var(--ink)}
+.btn{display:block;width:100%;border:0;background:var(--acc);color:var(--accink);font:inherit;font-size:18px;padding:14px;border-radius:12px;margin-top:12px;cursor:pointer}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.fb{border-radius:12px;padding:14px 16px;margin-top:12px;text-align:left;font-size:16px}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.no{background:var(--badbg);border:1px solid var(--bad)}
+.fb h3{margin:0 0 4px;font-size:18px}
+.rows{display:grid;gap:8px;margin-top:14px;text-align:left}
+.row{display:flex;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:18px}
+.row input{width:22px;height:22px;accent-color:var(--acc)}
+.row.ok{border-color:var(--ok)}.row.no{border-color:var(--bad)}
+.big{font-size:44px;font-weight:bold;margin:6px 0}
+.mis{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--bad);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:16px}
+.mis .w{font-size:20px}
+.cap{color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:no-preference){.tile,.btn{transition:transform .08s}.tile:active,.btn:active{transform:scale(.98)}}
+:root,:root:not([data-theme="light"]){--bg:#111827;--card:#1b2538;--ink:#f3f4f6;--mute:#9ca3af;--line:#2b3750;--acc:#fbbf24;--accink:#111827;--ok:#4ade80;--okbg:#10291c;--bad:#f87171;--badbg:#341a1c;color-scheme:dark}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1{font-size:34px;font-weight:800;line-height:1.1;margin:6px 0 10px}
+h1 em{font-style:italic;color:var(--acc)}
+.brand{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:18px;margin-bottom:30px}
+.brand small{color:var(--mute);font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.lab{color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.h2{font-size:26px;margin:8px 0 14px}
+.tile{border-left-width:1px;border-radius:14px;padding:16px}
+.tile i{font-style:normal;color:var(--acc);font-size:12px;letter-spacing:.08em;display:block;margin-bottom:8px}
+.tile u{text-decoration:none;color:var(--acc);font-size:14px;display:block;margin-top:10px}
+.note{color:var(--mute);font-size:13px;margin-top:18px}
+.bar{height:4px;background:var(--line);border-radius:4px;margin:8px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 4px;text-align:center;font-size:12px;color:var(--mute)}
+.stats b{display:block;font-size:24px;color:var(--ink)}
+
+/* Дополнение интерфейса: справочник правил и навигация */
+#rules{padding-bottom:24px}
+.rule-intro{background:linear-gradient(135deg,#25334b,#1b2538);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0 16px}
+.rule-intro p{color:var(--mute);margin:8px 0 0}
+.rule-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:10px 0}
+.rule-card h3{margin:0 0 8px;font-size:19px;color:var(--acc)}
+.rule-card p{margin:7px 0;color:var(--ink)}
+.rule-example{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;color:var(--mute);font-size:14px}
+.rule-list{display:grid;gap:8px;margin-top:12px}
+.rule-item{background:var(--bg);border-radius:9px;padding:10px 12px;font-size:14px}
+.rule-item b{color:var(--acc)}
+.navline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 16px}
+.navline .link{font-size:15px}
+.tile small{color:var(--mute)}
+@media(max-width:390px){h1{font-size:30px}.word{font-size:28px}.stats{grid-template-columns:repeat(2,1fr)}}
+
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <div class="brand"><span>КОРНИ <span style="color:var(--acc)">/</span></span><small>Русский язык · Задание 9</small></div>
+  <div class="lab">Подготовка к ЕГЭ</div>
+  <h1>Впиши букву. <em>Запомни правило.</em></h1>
+  <p class="sub">Тренажёр правописания корней: теория, практика и формат задания № 9 ЕГЭ.</p>
+  <div class="grid" id="tiles"></div>
+  <button class="btn sec" id="rulesBtn" type="button">📚 Все правила задания 9</button>
+  <p class="note">Каждое прохождение формируется случайно. Результат показывается после завершения.</p>
+</section>
+<section id="game" hidden></section>
+<section id="rules" hidden></section>
+<section id="end" hidden></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const G9={
+prov:{n:"Проверяемые",d:"Проверочное слово",r:"Подбери однокоренное слово, где гласная под ударением.",w:[
+["обв..вать (от ветра)","е","Обвевать — от веять (ветер)."],["обв..вать (бинтом)","и","Обвивать — от вить."],
+["ч..стота (чистый)","и","Чистота — от чистый."],["ч..стота (как часто)","а","Частота — от часто."],
+["п..седеть","е","Поседеть — от сед (седой)."],["ум..лять (просить)","о","Умолять — от молит."],
+["ум..лять (принижать)","а","Умалять — от мало."],["ок..титься (о коте)","о","Окотиться — от кот."],
+["ок..титься (о мяче)","а","Окатиться — от катит."],["ст..рожил","а","Старожил — от старый."],
+["отв..рить (дверь)","о","Отворить — от затвор."],["отв..рить (кашу)","а","Отварить — от варит."],
+["з..платить","а","Заплатить — от плата."],["з..плотить","о","Заплотить — от плот."],
+["сп..шить (торопиться)","е","Спешить — от спешка."],["прим..рять (галстук)","е","Примерять — от мера."],
+["прим..рять (врагов)","и","Примирять — от мир (омонимичные корни: мер/мир)."],["ск..пить","е","Скрепить — от скрепка."]].slice(0,17)},
+slov:{n:"Словарные",d:"Пишется по словарю",r:"Непроверяемая гласная: слово надо запомнить.",w:[
+["в..теран","е"],["г..ризонт","о"],["ак..демия","а"],["акв..рель","а"],["ат..стат","е"],["ап..тит","е"],["ар..мат","о"],["б..гатырь","о"],["в..нигрет","и"],["в..рмишель","е"],["г..рмония","а"],["д..кламация","е"],["к..рикатура","а"],["к..ридор","о"],["п..норама","а"],["р..зюме","е"],["с..нтиментальный","е"],["т..ррасса","е"],["ур..ган","а"],["ш..девр","е"],["эв..люция","о"]]},
+cher:{n:"Чередующиеся",d:"Гар/гор, кас/кос...",r:"",w:[
+["з..рница","а","Зар/зор: в безударном положении пишется А."],["к..снуться","о","Кас/кос: без суффикса -а- пишется О."],["к..сание","а","Кас/кос: перед суффиксом -а- пишется А."],
+["выб..рать","и","Бер/бир: перед суффиксом -а- пишется И."],["зап..реть","е","Бер/бир, пер/пир: без суффикса -а- пишется Е."],["пол..гать","а","Лаг/лож: перед Г пишется А."],["пол..жить","о","Лаг/лож: перед Ж пишется О."],
+["ск..кать","а","Скак/скоч: перед К пишется А (скачу — личная форма глагола)."],["выск..чить","о","Скак/скоч: перед Ч пишется О."],["ск..чок","а","Исключение: скачок."],
+["р..стение","а","Раст/ращ/рос: перед СТ и Щ пишется А."],["выр..сли","о","Раст/ращ/рос: перед С пишется О."],["отр..сль","а","Исключение: отрасль."],
+["р..внина","а","Исключение: равнина (а не ровнина)."],["ур..вень","о","Исключение: уровень."],["ср..внить","а","Равн: в значении «одинаковый» — А."],
+["с..четание","о","Исключение: сочетание, сочетать."],["изг..рь","а","Исключение: изгарь, выгарки, пригарь."],["заг..релый","о","Гар/гор: без ударения пишется О."],["пл..вец","о","Исключение: пловец, пловчиха."],["пл..вать","а","Плав/плов: всегда А, кроме пловец и пловчиха."]]},
+ts:{n:"Ы/И после Ц",d:"Цыган или цыган?",r:"В корне после Ц пишется И.",w:[
+["ц..ган","ы","Исключение: цыган, цыплёнок, цыпочки, цыц."],["ц..плёнок","ы","Исключение: цыплёнок."],["ц..почки","ы","Исключение: цыпочки (на цыпочках)."],["ц..рк","и"],["ц..клон","и"],["ц..линдр","и"],["ц..фра","и"],["ц..трус","и"],["ц..ркуль","и"],["ц..нга","и"],["ц..новка","и"],["ц..ркач","и"]].slice(0,11)},
+ship:{n:"Шипящие",d:"О, Ё, У, Ю после ж, ч, ш, щ",r:"Слово надо запомнить по словарю.",w:[
+["ж..нглёр","о","Исключение: жонглёр (пишется О)."],["ш..колад","о","Словарное слово: шоколад."],["ч..гун","у","Словарное слово: чугун."],["ж..кей","о","Словарное слово: жокей."],["ш..фёр","о","Словарное слово: шофёр."],["ш..ссе","о","Словарное слово: шоссе."],["ч..вство","у","Чувство: от чуять, пишется У."],["ч..дный","у","Чудный: от чудо."],["ж..рнал","у","Словарное слово: журнал."],["ж..лудь","ё","Желудь: под ударением Ё (в корне есть чередование е/ё)."],["ш..пот","ё","Шёпот: под ударением Ё."],["щ..тка","ё","Щётка: под ударением Ё."],["ч..порный","о","Словарное слово: чопорный."],["ш..мпол","о","Словарное слово: шомпол."]]}
+};
+// slov default rule
+Object.values(G9).forEach(g=>g.w=g.w.map(x=>({w:x[0],a:x[1],r:x[2]||g.r})));
+const mk=(s,rule)=>s.trim().split(/\s+/).map(t=>{const i=t.search(/[А-ЯЁ]/),f=t.toLowerCase(),a=f[i];return{w:f.slice(0,i)+".."+f.slice(i+1),a,r:rule+" Пишется: "+f+"."}});
+const add=(g,s,rule)=>{const seen=new Set(g.w.map(x=>x.w.replace("..",x.a)));mk(s,rule).forEach(x=>{const f=x.w.replace("..",x.a);if(!seen.has(f)){seen.add(f);g.w.push(x)}})};
+add(G9.slov,`абАжур абИтуриент абОнемент абОриген абОрдаж абсОлютный авАнгард авАнтюра автОмат агрОном агрЕгат адвОкат аквамАрин аквАрель акклимАтизация аккомпанЕмент аккОрдеон аккУратный акрОбат алгОритм аллЕгория альпИнист альмАнах аляпОватый ананАс аннОтация аномАлия антагОнист ансАмбль антрЕсоли апартАменты аплодИсменты апЕлляция аппЕтит адАптация арОмат артИллерия архитЕктура астронОмия атмосфЕра аттЕстат аттрАкцион аудИтория афорИзм
+багАж бАгряный бадмИнтон бАтальон бАталист баррикАда балкОн баллОн баллАст бандерОль бакалАвр бакалЕя барельЕф баромЕтр барьЕр бассЕйн бастИон батарЕя бахрОма бечЁвка бетОн беллетрИстика берлОга бЕгемот берЕт бИатлон бидОн бифштЕкс бизнесмЕн блиндАж богЕма богАтырь богАтство бокАл ботфОрт бордЮр бОстон бойкОт бравАда браконьЕр бриллиАнт брошЮра бюллетЕнь благочестИвый
+вакАнсия ватрУшка вандалИзм валидОл валЮта ванилИн вазелИн вакцИна вентилЯтор ветЕринар ветЕран вермишЕль вертОлёт велосипЕд вестибЮль вернисАж вертикАль вЕтчина вЕльвет велЮр вИнегрет вирАж виртуОз витамИн виолончЕль виртуАльный водевИль возражАть ворОбей востОк волЕйбол вообрАжение воркОвать вОяж
+габарИты галЕрея гарнИзон гардерОб гАрмония гамАк гарАж гастролЁр гегемОния генерАл генерАция герметИчный генеалОгия гиацИнт гипОтеза гипЕрбола гирлЯнда гладиОлус горизОнт готОвый гобелЕн громАдный горИстый громОздкий
+дебАты дебЮт дезертИр деклАрация деклАмировать декорАтивный депутАт деликАтес демисезОнный демОнстрировать дефИцит диабЕт диапазОн дивидЕнд дивИзия дилетАнт дирЕктива дивертисмЕнт диагонАль диадЕма дизентЕрия дилижАнс дирижАбль дирижЁр дисциплИна дискУссия дистАнция дифирАмбы дифференцИровать диорАма довлЕть доскОнально деклАмация
+еретИк есАул жАворонок желАние желАтин живописный зАбастовка загромождЕние землетрясЕние закорЕнелый
+игнорИровать идиОма идеолОгия иждивЕнец иллюминАтор икебАна имитАция инициатИва интеллигЕнтный индЕветь инцидЕнт интерпретАция интеллЕкт интенсИвный интерьЕр инженЕр исковЕрканный искАзить
+каблУк кавалЕрия кАвычки какофОния календАрь калОрия каламбУр кампАния кАморка канифОль капюшОн каравАй каракАтица карнавАл карбюрАтор карикатУра катастрОфа канонАда кАстрюля катаклИзм катакОмба кашемИр кенгурУ керамИка кобУра ковАрный колдОвать колорИт комбинезОн компетЕнтный компенсАция комплимЕнт компонОвать компаньОн компромИсс консерватОрия континЕнт конфигурАция конфОрка корИдор корифЕй корнишОн компостИровать ковырЯть когОрта коалИция колибрИ колчАн конфиденциАльный коричнЕвый корОмысло корпорАция контингЕнт критЕрий кромЕшный канитЕль кардинАльный колосИстый колоссАльный
+лабирИнт лабораторИя лазУрь лампАс ландшАфт лелЕять линолЕум лопАта лотерЕя либерАл
+мавзолЕй мажОрный макулатУра манипулЯция манифЕст мансАрда маринАд менталитЕт меридиАн метаморфОза метеорИт метрополитЕн меценАт мозаИка мозОль монастЫрь мотивИровать мизинЕц миниатЮра минОрный мораторИй
+наваждЕние навигАция насекОмое натюрмОрт нафталИн неологИзм недосягАемый нивелИровать новЕлла ноктЮрн ностальгИя нотАция нумерАция неиссякАемый
+обаЯние обагрЁнный обворожИть обелИск облигАция обонЯние обогащАть обсерватОрия одолЕть оккупАнт оладьИ олимпиАда омонИмия оптимистИческий оригинАльный оранжерЕя орЕол орнамЕнт ориентАция отражЕние оснащЕние отощАть ошеломИть
+палисАдник палИтра панорАма парабОла парадИгма парадОкс парапЕт параллЕль паром партитУра пассажИр педАль пейзАж пеликАн перспектИва периферИя перифрАз пессимИст пирамидАльный плагИат плеЯда подражАние покОление поролОн портьЕра предвАрительный преАмбула презентабЕльный президЕнт претендЕнт прерогатИва престИж претензИя привередлИвый привилЕгия примитИвный приорИтет пропагАнда полЕмика прецедЕнт причитАть прозорлИвый промокАшка
+реабилитАция реверАнс регламЕнт режиссЁр резидЕнция резонАнс резюмЕ репетИция реставрИровать реЕстр респектабЕльный респирАтор референдУм рикошЕт ритУал ротОнда радиАтор резидЕнт роптАть
+санатОрий свидЕтельство свирЕпый семинАр сентиментАльный серенАда серпантИн сертификАт симфОния сирЕневый скафАндр сирОп собАка сонАта скарлатИна снегИрь спонтАнный скомпонОванный сталактИт стеллАж стипЕндия стрЕкоза стремИться суверенитЕт сварлИвый соглядАтай сокровЕнный спартакиАда стачАть
+табурЕт талАнт тарЕлка телЕга теОрия террАса типографИя тореадОр торжЕство торшЕр тотАльный трагЕдия традИция трактОвать трамплИн транслЯция трафарЕт тревОжный трЕнер трибУна триумфАльный тротуАр трубадУр томИтельный
+увертЮра увеличИвать университЕт уникАльный урагАн утрамбОвать утилитАрный
+фантАзия фантасмагОрия фарвАтер фарфОр фасОль фестивАль фенОмен фешенЕбельный фиАско филармОния флАминго фрикадЕлька форЕль фортепИано фронтОн филателИст фюзелЯж
+хореОграф хрестомАтия хризантЕма хронолОгия целлофАн цемЕнт церемОния чемодАн чеснОк шедЕвр шерЕнга шерОховатый шевелЮр шпагАт эволЮция эгоИзм эквивалЕнт экипАж экипИровать экспЕримент экспонАт экстремАльный элемЕнт эликсИр экзаменАтор экскавАтор экстравагАнтный энциклопЕдия эпизОд эпистолЯрный эстакАда эшелОн ювелИр экспрессИвный честолЮбие цитадЕль`,"Словарное слово.");
+add(G9.ts,`цИнга цИновка цИтадель цИтата цИвилизация цИферблат цИрюльник цИклон цИрк цИтрус`,"В корне после Ц пишется И.");
+add(G9.ship,`жЁлоб жЁрдочка жЁрнов чЁлн щЁголь чечЁтка чОпорный шОры трещОтка трущОба шОрох шЁлк чЁрный щЁки жУткий шУтка щУка шОв чУдо жЮри`,"После шипящих в корне.");
+["выг..рки|а|Исключение: выгарки, изгарь, пригарь — пишется А.","прим..рить (врагов)|и|Мер/мир: омонимичные корни, примирять — И.","кл..няться|о|Клан/клон: без ударения пишется О.","утв..рь|а|Исключение: утварь.","тв..рение|о|Твар/твор: без ударения пишется О.","выж..гание|и|Жег/жиг: перед суффиксом -а- пишется И.","бл..стать|и|Блест/блист: перед суффиксом -а- пишется И.","ч..тать|и|Чет/чит: перед суффиксом -а- пишется И.","ум..рать|и|Мер/мир: перед суффиксом -а- пишется И.","разд..рать|и|Дер/дир: перед суффиксом -а- пишется И.","пол..г|о|Исключение: полог.","пл..вунец|а|Плав/плов: всегда А, кроме пловец и пловчиха.","пор..сль|о|Раст/ращ/рос: перед С пишется О.","р..стовщик|о|Исключение: ростовщик, Ростов, Ростислав.","изб..рком|и|Бер/бир: перед суффиксом -а- И, избирком — слово с корнем бир.","м..кать|а|Мак: в значении «погружать в жидкость» пишется А.","пром..кашка|о|Мок: в значении «впитывать влагу» пишется О.","ут..рь|а|Исключение: утварь."].forEach(x=>{const p=x.split("|");if(!p[0].includes("("))G9.cher.w.push({w:p[0],a:p[1],r:p[2]})});
+const Q=(g,arr)=>arr.forEach(x=>{const p=x.split("|");g.w.push({w:p[0],a:p[1],r:p[2]})});
+Q(G9.prov,["в..лы (животные)|о|Волы — от вол.","в..лы (морские)|а|Валы — от вал.","сп..шите (быстрее)|е|Спешите — от спешка.","сп..шите (текст)|и|Спишите — от пишет.","п..сидеть|и|Посидеть — от сидя.","сл..пить|е|Слепить — от лепка.","сл..паться|и|Слипаться — от липкий.","скр..пить|е|Скрепить — от скрепка.","скр..петь|и|Скрипеть — от скрип.","разр..дить (редко)|е|Разредить — от редко.","разр..дить (ряд)|я|Разрядить — от ряд.","посв..тить (святость)|я|Посвятить — от святость.","посв..тить (свет)|е|Посветить — от свет.","об..жать (бегать)|е|Обежать — от бег.","об..жать (обида)|и|Обижать — от обида.","ст..рожил (сторож)|о|Сторожил — от сторож.","разв..ваться (знамя)|е|Развеваться — от веет.","разв..ваться (расти)|и|Развиваться — от развитие.","пол..скать (бельё)|о|Полоскать — от полощет.","пол..скать (приласкать)|а|Поласкать — от ласка.","прож..вал (еду)|е|Прожевал — от жёваный.","прож..вал (годы)|и|Проживал — от жить.","расп..вать (песни)|е|Распевать — от петь.","расп..вать (чай)|и|Распивать — от пить.","подр..жать (повторять)|а|Подражать — от дразнит.","подр..жать (от холода)|о|Подрожать — от дрожь.","з..лезать|е|Залезать — от залез.","з..лизать|и|Зализать — от лижет.","оз..мь (поле)|и|Озимь — от зимы.","оз..мь (бросить)|е|Оземь — от земля.","м..лы (на пристани)|о|Молы — от мол.","нак..лить (докрасна)|а|Накалить — от накал.","нак..лоть (иглой)|о|Наколоть — от колет.","прист..жные (воротничок)|е|Пристежной — от стёганый.","прист..жные (лошади)|я|Пристяжные — от тяга.","д..лина|о|Долина — от дол.","вд..леке|а|Вдалеке — от даль.","кр..тчайший (путь)|а|Кратчайший — от краткий.","кр..тчайший (нрав)|о|Кротчайший — от кроткий.","ув..дать (цветок)|я|Увядать — от вянуть.","ув..дать (увидеть)|и|Увидать — от видеть.","зап..вать (водой)|и|Запивать — от пить.","зап..вать (песню)|е|Запевать — от петь.","обн..жать (нагой)|а|Обнажать — от нагой, наг.","уязв..ть? ".slice(0,0)].filter(Boolean));
+Q(G9.cher,["пог..релец|о|Гар/гор: без ударения пишется О.","заг..р|а|Гар/гор: под ударением пишется А.","вым..кнуть (под дождём)|о|Мак/мок: «пропускать влагу» — О.","выр..с|о|Раст/ращ/рос: перед С пишется О.","выр..ст|о|Исключение: вырост, подростковый, росток, отрасль.","отр..слевой|а|Исключение: отрасль и её производные.","р..сток|о|Исключение: росток.","подр..стковый|о|Исключение: подростковый.","зап..роть|е|Пер/пир: без суффикса -а- пишется Е.","ур..внять|а|Равн — «одинаковый»: уравнять — А.","пор..вняться|а|Исключение из списка: поравняться.","пор..вну|о|Исключение: поровну.","р..весник|о|Исключение: ровесник.","накл..нить|о|Клан/клон: без ударения пишется О.","покл..нение|о|Клан/клон: без ударения пишется О.","тв..рчество|о|Твар/твор: без ударения пишется О.","ск..чу|а|Личные формы глагола скакать: а.","прик..сновение|о|Кас/кос: без суффикса -а- пишется О.","прик..саться|а|Кас/кос: перед суффиксом -а- пишется А.","бл..стеть|е|Блест/блист: без суффикса -а- пишется Е.","расст..лить|е|Стел/стил: без суффикса -а- пишется Е.","выж..гать|и|Жег/жиг: перед суффиксом -а- пишется И.","заж..гать|и|Жег/жиг: перед суффиксом -а- пишется И.","вз..мать|и|Чередование а(я)/им(ин): взимать (взять).","прин..мать|и|Чередование а(я)/им(ин): принимать (принять).","вн..мание|и|Чередование а(я)/им(ин): внимание, внимать.","подн..мать|и|Чередование а(я)/им(ин): поднимать (поднять).","пон..мать|и|Чередование а(я)/им(ин): понимать (понять).","нач..нать|и|Чин/ча: начинать (начать).","закл..нать|и|Клин/кля: заклинать (заклясть).","сж..мать|и|Жим/жа: сжимать (сжать).","разл..гать|а|Лаг/лож: перед Г пишется А.","предл..жить|о|Лаг/лож: перед Ж пишется О.","выр..щенный|а|Раст/ращ/рос: перед Щ пишется А.","ср..стись|а|Раст/ращ/рос: перед СТ пишется А.","зам..реть|е|Мер/мир: без суффикса -а- пишется Е.","зам..рать|и|Мер/мир: перед суффиксом -а- пишется И."]);
+Q(G9.ts,["ц..ганка|ы|Исключение: цыган и производные.","ц..плята|ы|Исключение: цыплёнок, цыплята.","ц..ничный|и|В корне после Ц пишется И.","ц..ркуляция|и|В корне после Ц пишется И.","ц..тировать|и|В корне после Ц пишется И.","ц..вилизованный|и|В корне после Ц пишется И.","ц..фровой|и|В корне после Ц пишется И.","ц..трон|и|В корне после Ц пишется И.","прец..дент|е|Ц не влияет: в прецедент пишется Е (словарное).".slice(0,0)].filter(Boolean));
+Q(G9.ship,["ж..лтый|ё|Под ударением после шипящих пишется Ё: жёлтый.","ж..сткий|ё|Под ударением после шипящих пишется Ё: жёсткий.","ч..рствый|ё|Под ударением после шипящих пишется Ё: чёрствый.","ч..лка|ё|Под ударением после шипящих пишется Ё: чёлка.","ч..ртёж|ё|Под ударением после шипящих пишется Ё: чертёж.".slice(0,0),"ж..нглировать|о|Словарное слово: жонглировать.","ч..дак|у|Чудак — от чудо.","щ..пать|у|Щупать — от щуп; пишется У.","ч..жбина|у|Чужбина — от чужой.","ч..жой|у|Словарное слово: чужой."].filter(Boolean));
+const ALL=Object.values(G9).flatMap(g=>g.w);
+const EGE_POOL=ALL.filter(x=>!x.w.includes("("));
+const MODES={prov:G9.prov,slov:G9.slov,cher:G9.cher,ts:G9.ts,ship:G9.ship,all:{n:"Общее",d:"Все типы вперемешку",w:ALL},ege:{n:"ЕГЭ",d:"Ряды как на экзамене",ege:1}};
+let mode="t",G=null,tick=null,ERROR_BANK=[];
+const norm=s=>s.trim().toLowerCase().replace(/ё/g,"е");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const clean=w=>w.replace(/ \(.*\)/,"");
+const gapW=w=>{const m=w.match(/^([^ (]+)(.*)$/);return m[1].replace("..",'<span class="gap">_</span>')+(m[2]?`<div class="hint">${m[2].trim()}</div>`:"")};
+const full=(it)=>it.w.replace("..","<b>"+it.a+"</b>");
+function home(){clearInterval(tick);show("home");
+$("#tiles").innerHTML=Object.entries(MODES).map(([k,g],i)=>`<button class="tile${k==="ege"?" wide":""}" data-k="${k}"><i>0${i+1}</i><b>${g.n}</b><span>${g.d}</span><u>${g.ege?"5 рядов · экзамен":""+(g.w?.length||0)+" слов · начать"} →</u></button>`).join("");}
+let currentScreen="home",rulesReturn="home";
+function show(id){["home","game","rules","end"].forEach(x=>$("#"+x).hidden=x!==id);currentScreen=id}
+const RULE_GUIDE=[
+ {k:"prov",title:"Проверяемые безударные гласные",body:"Чтобы проверить безударную гласную в корне, подбери однокоренное слово или измени форму слова так, чтобы сомнительная гласная стала ударной. Важно учитывать значение слова и контекст: у слов с похожим звучанием могут быть разные корни и разные проверочные слова.",examples:["обвевать (от ветра) — веять; обвивать (бинтом) — вить","чистота (от чистый) — И; частота (от часто) — А","примерять (галстук) — мера; примирять (врагов) — мир"]},
+ {k:"slov",title:"Непроверяемые (словарные) гласные",body:"Если безударную гласную нельзя проверить ударением и написание не определяется правилом чередования, слово нужно запомнить и сверять со словарём. Учи слово целиком, обращая внимание на пропущенную букву.",examples:["абажур, абитуриент, абонемент, абориген","акварель, акклиматизация, аккомпанемент","ветеран, винегрет, горизонт, терраса"]},
+ {k:"cher",title:"Чередующиеся гласные в корне",body:"В чередующихся корнях выбор гласной зависит от суффикса -А-, следующей согласной, ударения или значения слова. Нельзя автоматически подбирать проверочное слово: сначала определи корень и условие выбора.",examples:["кас/кос: перед суффиксом -А- пишется А, без него — О","лаг/лож: перед Г пишется А, перед Ж — О","раст/ращ/рос: перед СТ и Щ — А, перед С — О; исключения нужно запомнить","бер/бир, пер/пир, мер/мир, блест/блист: перед -А- обычно И, без -А- — Е"]},
+ {k:"ts",title:"И / Ы после Ц в корне",body:"В корнях после Ц обычно пишется И. Исключения, которые нужно запомнить: цыган, цыплёнок, цыпочки, цыц и производные от них.",examples:["цирк, циклон, цилиндр, цифра — И","цыган, цыплёнок, цыпочки, цыц — Ы"]},
+ {k:"ship",title:"Гласные после шипящих в корне",body:"После Ж, Ч, Ш, Щ в корне написание зависит от конкретного слова и правила. В словарных случаях написание нужно запомнить; в ряде слов под ударением пишется Ё. Не подменяй правило догадкой — смотри объяснение у каждого слова.",examples:["жонглёр, шоколад, жокей, шофёр, шоссе — словарные написания","жёлтый, жёсткий, чёрствый, чёлка — Ё под ударением","чудный, чудак, щупать — У"]}
+];
+function showRules(){rulesReturn=currentScreen==="rules"?"home":currentScreen;renderRules();show("rules");window.scrollTo(0,0)}
+function renderRules(){
+ const cards=RULE_GUIDE.map((r)=>{const g=G9[r.k];const examples=(g?.w||[]).filter(x=>x.r).slice(0,16).map(x=>`<div class="rule-item"><b>${x.w.replace("..","_")}</b> — ${x.r}</div>`).join("");return `<article class="rule-card"><h3>${r.title}</h3><p>${r.body}</p><div class="rule-example">${r.examples.map(x=>`<div>• ${x}</div>`).join("")}</div><details><summary>Примеры и пояснения из тренажёра</summary><div class="rule-list">${examples||"<div class='rule-item'>Для этой категории смотри пояснения после ответа.</div>"}</div></details></article>`}).join("");
+ $("#rules").innerHTML=`<div class="navline"><button class="link" id="rulesBack">← Назад</button><span class="lab">СПРАВОЧНИК · ЕГЭ № 9</span></div><div class="rule-intro"><div class="lab">Сначала разберись — потом тренируйся</div><h1>Правила <em>задания 9</em></h1><p>Все основные правила, условия выбора букв и исключения собраны здесь. Пояснения к конкретным словам также показываются после проверки ответа.</p></div>${cards}<button class="btn" id="rulesStart">К тренировке →</button>`;
+ $("#rulesBack").onclick=()=>{show(rulesReturn);window.scrollTo(0,0)};$("#rulesStart").onclick=()=>{show("home");window.scrollTo(0,0)};
+}
+$("#tiles").onclick=e=>{const b=e.target.closest(".tile");if(b)pick(b.dataset.k)};
+$("#rulesBtn").onclick=showRules;
+function pick(k){show("game");$("#game").innerHTML=`<div class="top"><button class="link" id="bk">Назад</button><span></span><span></span></div><div class="q"><div class="lab">Выбор режима · ${MODES[k].n}</div><h2 class="h2">Как тренируемся?</h2><button class="btn" data-m="t">3 минуты</button><button class="btn sec" data-m="n">Без времени</button></div>`;$("#bk").onclick=home;document.querySelectorAll("#game [data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;start(k)})}
+function start(k){const g=MODES[k];G={k,g,timed:mode==="t",left:180,pool:g.ege?[]:sh(g.w),i:0,done:0,right:0,mist:[],ans:false,cur:null,egeN:0};
+show("game");if(G.timed){clearInterval(tick);tick=setInterval(()=>{G.left--;const t=$("#tm");if(t)t.textContent=fmt(G.left);if(G.left<=0)finish()},1000)}
+next();}
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function head(){let c,p=0;if(G.timed){c="Решено: "+G.done}else{const n=G.g.ege?5:G.pool.length,i=G.g.ege?G.egeN:G.i;c=(G.g.ege?"Задание ":"Слово ")+i+" из "+n;p=i/n*100}return `<div class="top"><button class="link" onclick="home()">← На главную</button><button class="link" onclick="showRules()">Правила</button><span>${G.timed?`<b id="tm">${fmt(G.left)}</b>`:""}</span><button class="link" onclick="finish(1)">Закончить</button></div><div class="lab">${G.g.n} · ${c}</div><div class="bar"><i style="width:${p}%"></i></div>`}
+function next(){G.ans=false;
+if(G.g.ege){if(!G.timed&&G.egeN>=5)return finish();G.egeN++;return egeQ()}
+if(G.i>=G.pool.length){if(G.timed){G.pool=sh(G.g.w);G.i=0}else return finish()}
+G.cur=G.pool[G.i++];
+$("#game").innerHTML=head()+`<div class="q"><div class="word">${gapW(G.cur.w)}</div><input class="l" id="in" maxlength="1" autocomplete="off" autocapitalize="off" aria-label="Буква"><div class="cap">Впиши букву на месте пропуска</div><button class="btn" id="ck">Проверить</button></div><div id="fb"></div>`;
+const inp=$("#in");inp.focus();$("#ck").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()}}
+function check(){if(G.ans)return;const v=$("#in").value;if(!v)return;G.ans=true;G.done++;const it=G.cur,ok=norm(v)===norm(it.a);
+if(ok)G.right++;else{G.mist.push({it,you:v});ERROR_BANK.push(it)}
+$("#in").disabled=true;
+$("#fb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><h3>${ok?"Верно":"Неверно, нужна «"+it.a+"»"}</h3><div><span class="w">${full(it)}</span></div><div>${it.r}</div></div><button class="btn" id="nx">Дальше</button>`;
+const n=$("#nx");G.t=Date.now();n.onclick=()=>{if(Date.now()-G.t>600)next()};n.scrollIntoView({block:"nearest"})}
+function egeQ(){let used=new Set(),rows=[];const by={};EGE_POOL.forEach(x=>(by[x.a]=by[x.a]||[]).push(x));
+const letters=Object.keys(by).filter(l=>by[l].length>=3);const ng=2+(Math.random()*2|0);
+const take=(arr)=>arr.filter(x=>!used.has(x.w));
+for(let r=0;r<5;r++){let items;if(r<ng){const l=sh(letters)[0];items=sh(take(by[l])).slice(0,3);if(items.length<3){r--;continue}}
+else{do{items=sh(take(EGE_POOL)).slice(0,3)}while(new Set(items.map(x=>x.a)).size===1)}
+items.forEach(x=>used.add(x.w));rows.push({items,good:new Set(items.map(x=>x.a)).size===1})}
+rows=sh(rows);G.cur=rows;
+$("#game").innerHTML=head()+`<div class="q"><div class="word" style="font-size:20px">В каких рядах во всех словах пропущена одна и та же буква?</div><div class="rows" id="rw">${rows.map((r,i)=>`<label class="row"><input type="checkbox" value="${i}"><span>${i+1}. ${r.items.map(x=>clean(x.w).replace("..","_")).join(", ")}</span></label>`).join("")}</div><button class="btn" id="ck">Проверить</button></div><div id="fb"></div>`;
+$("#ck").onclick=egeCheck}
+function egeCheck(){if(G.ans)return;G.ans=true;G.done++;let all=true;const rows=G.cur;
+const boxes=[...document.querySelectorAll("#rw input")];let out="";
+rows.forEach((r,i)=>{const sel=boxes[i].checked;const okRow=sel===r.good;if(!okRow){all=false;G.mist.push({it:{w:r.items.map(x=>clean(x.w)).join(", "),a:"",r:r.items.map(x=>full(x)+" — "+x.r).join(" ")},you:"ряд "+(i+1),ege:1,good:r.good});if(r.good)ERROR_BANK.push(...r.items)}
+boxes[i].disabled=true;boxes[i].parentElement.classList.add(okRow?"ok":"no");
+out+=`<div style="margin-top:8px"><b>${i+1}. ${r.good?"Подходит":"Не подходит"}:</b> ${r.items.map(x=>full(x)).join(", ")}</div>`+r.items.map(x=>`<div class="cap">${full(x)}: ${x.r}</div>`).join("")});
+if(all)G.right++;
+$("#fb").innerHTML=`<div class="fb ${all?"ok":"no"}"><h3>${all?"Всё верно":"Есть ошибки"}</h3>${out}</div><button class="btn" id="nx">Дальше</button>`;
+const n=$("#nx");n.onclick=next;n.scrollIntoView({block:"nearest"})}
+function startRepeat(){if(!ERROR_BANK.length)return;clearInterval(tick);const uniq=[...new Map(ERROR_BANK.map(x=>[x.w,x])).values()];G={k:"repeat",g:{n:"Повтор ошибок"},timed:false,left:180,pool:sh(uniq),i:0,done:0,right:0,mist:[],ans:false,cur:null,egeN:0};show("game");next()}
+function finish(){clearInterval(tick);const total=G.done,pc=total?Math.round(G.right/total*100):0;
+$("#end").innerHTML=`<div class="lab" style="margin-top:8px">Прохождение завершено · ${G.g.n}</div><h1>Вот твой <em>результат.</em></h1><div class="stats"><div><b>${pc}%</b>Точность</div><div><b>${G.right}</b>Правильно</div><div><b>${total-G.right}</b>Ошибки</div><div><b>${total}</b>Ответов</div></div>`+
+(G.mist.length?`<h2 style="font-size:20px;margin:22px 0 0">Ошибки и правила</h2>`+G.mist.map(m=>m.ege?`<div class="mis"><div class="w">${m.it.w}</div><div class="cap">Ошибка в «${m.you}»: ${m.good?"ряд подходил, а ты его не отметил":"ряд не подходил, а ты его отметил"}</div><div>${m.it.r}</div></div>`:`<div class="mis"><div class="w">${full(m.it)}</div><div class="cap">Ты написал: «${m.you}»</div><div>${m.it.r}</div></div>`).join(""):`<p class="sub" style="margin-top:18px">Ошибок нет.</p>`)+
+`<button class="btn" id="again">Пройти ещё раз →</button>${ERROR_BANK.length?`<button class="btn sec" id="repeat">Повторить ошибки (${new Set(ERROR_BANK.map(x=>x.w)).size})</button>`:""}<button class="btn sec" id="back">На главную</button>`;
+show("end");window.scrollTo(0,0);$("#again").onclick=()=>G.k==="repeat"?startRepeat():start(G.k);if($("#repeat"))$("#repeat").onclick=startRepeat;$("#back").onclick=home}
+home();
+</script>
+</body>
+</html>
